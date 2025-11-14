@@ -1,0 +1,130 @@
+.theme-manager-page {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.theme-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.theme-card {
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+.theme-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px var(--pokemon-shadow);
+}
+
+.theme-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--pokemon-gray);
+}
+
+.theme-header h3 {
+  margin: 0;
+  color: var(--pokemon-black);
+  font-size: 1.5rem;
+}
+
+.default-badge {
+  background: var(--pokemon-blue);
+  color: var(--pokemon-white);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 2px solid var(--pokemon-border);
+}
+
+.theme-info {
+  margin: 20px 0;
+}
+
+.theme-info p {
+  color: #666;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+.theme-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat {
+  background: var(--pokemon-gray);
+  border: 2px solid var(--pokemon-border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--pokemon-black);
+}
+
+.marker-preview {
+  font-size: 2rem;
+}
+
+.marker-preview img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.theme-actions-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.theme-actions-buttons button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .themes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-actions {
+    flex-direction: column;
+  }
+
+  .theme-actions button {
+    width: 100%;
+  }
+
+  .theme-actions-buttons {
+    flex-direction: column;
+  }
+}

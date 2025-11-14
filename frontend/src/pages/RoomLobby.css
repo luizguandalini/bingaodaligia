@@ -1,0 +1,229 @@
+.room-lobby-page {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.join-modal {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 40px;
+  text-align: center;
+}
+
+.join-modal h2 {
+  color: var(--pokemon-black);
+  margin-bottom: 20px;
+}
+
+.join-modal p {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  color: #666;
+}
+
+.room-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.room-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+}
+
+.room-sidebar h3, .room-sidebar h4 {
+  color: var(--pokemon-black);
+  margin: 0 0 15px 0;
+  text-align: center;
+}
+
+.players-list {
+  background: var(--pokemon-gray);
+  border: 3px solid var(--pokemon-border);
+  border-radius: 10px;
+  padding: 15px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--pokemon-white);
+  border: 2px solid var(--pokemon-border);
+  border-radius: 8px;
+}
+
+.player-icon {
+  font-size: 1.5rem;
+}
+
+.player-name {
+  flex: 1;
+  font-weight: bold;
+  color: var(--pokemon-black);
+}
+
+.you-badge {
+  background: var(--pokemon-yellow);
+  color: var(--pokemon-black);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 2px solid var(--pokemon-border);
+}
+
+.game-info {
+  background: var(--pokemon-gray);
+  border: 3px solid var(--pokemon-border);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: 3px solid var(--pokemon-border);
+  margin-top: 10px;
+}
+
+.status-badge.waiting {
+  background: var(--pokemon-yellow);
+  color: var(--pokemon-black);
+}
+
+.status-badge.playing {
+  background: var(--pokemon-blue);
+  color: var(--pokemon-white);
+}
+
+.status-badge.finished {
+  background: var(--pokemon-red);
+  color: var(--pokemon-white);
+}
+
+.current-draw-box {
+  background: linear-gradient(135deg, var(--pokemon-blue) 0%, #5a6fd8 100%);
+  border: 4px solid var(--pokemon-border);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.current-draw-box h4 {
+  color: var(--pokemon-white);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.current-item {
+  margin-top: 15px;
+  font-size: 3rem;
+  animation: pulse 1s infinite;
+}
+
+.current-item img {
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.room-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-controls button {
+  width: 100%;
+}
+
+.drawn-items-box {
+  background: var(--pokemon-gray);
+  border: 3px solid var(--pokemon-border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.drawn-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.drawn-item-mini {
+  aspect-ratio: 1;
+  background: var(--pokemon-white);
+  border: 2px solid var(--pokemon-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.drawn-item-mini:hover {
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+.drawn-item-mini img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.room-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-sidebar {
+    order: 2;
+    max-height: none;
+  }
+
+  .room-main {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .join-modal {
+    margin: 50px auto;
+    padding: 25px;
+  }
+
+  .current-item {
+    font-size: 2rem;
+  }
+
+  .current-item img {
+    max-width: 70px;
+    max-height: 70px;
+  }
+}

@@ -1,0 +1,196 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Botão estilo Pokémon */
+.pokemon-button {
+  background: linear-gradient(180deg, var(--pokemon-red) 0%, #cc0000 100%);
+  color: var(--pokemon-white);
+  border: 4px solid var(--pokemon-border);
+  border-radius: 15px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 0 var(--pokemon-border), 0 8px 15px var(--pokemon-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.pokemon-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--pokemon-border), 0 10px 20px var(--pokemon-shadow);
+}
+
+.pokemon-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--pokemon-border), 0 4px 10px var(--pokemon-shadow);
+}
+
+.pokemon-button.yellow {
+  background: linear-gradient(180deg, var(--pokemon-yellow) 0%, #e6b800 100%);
+  color: var(--pokemon-black);
+}
+
+.pokemon-button.blue {
+  background: linear-gradient(180deg, var(--pokemon-blue) 0%, #2d3a9e 100%);
+  color: var(--pokemon-white);
+}
+
+.pokemon-button:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+  box-shadow: 0 4px 0 #999999;
+}
+
+.pokemon-button:disabled:hover {
+  transform: none;
+}
+
+/* Card Container */
+.pokemon-card {
+  background: var(--pokemon-white);
+  border: 5px solid var(--pokemon-border);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px var(--pokemon-shadow);
+  margin: 20px;
+}
+
+/* Header estilo Pokémon */
+.pokemon-header {
+  background: linear-gradient(180deg, var(--pokemon-red) 0%, #cc0000 50%, var(--pokemon-white) 50%, var(--pokemon-white) 100%);
+  border: 5px solid var(--pokemon-border);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  box-shadow: 0 5px 15px var(--pokemon-shadow);
+}
+
+.pokemon-header h1 {
+  color: var(--pokemon-white);
+  text-shadow: 3px 3px 6px var(--pokemon-black);
+  font-size: 3rem;
+  margin: 0;
+  position: relative;
+  top: -10px;
+}
+
+.pokemon-header .subtitle {
+  color: var(--pokemon-black);
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+/* Poké Ball decorativa */
+.pokeball {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(180deg, var(--pokemon-red) 0%, var(--pokemon-red) 45%, var(--pokemon-border) 45%, var(--pokemon-border) 55%, var(--pokemon-white) 55%, var(--pokemon-white) 100%);
+  border: 4px solid var(--pokemon-border);
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+  box-shadow: 0 4px 8px var(--pokemon-shadow);
+}
+
+.pokeball::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 15px;
+  height: 15px;
+  background: var(--pokemon-white);
+  border: 3px solid var(--pokemon-border);
+  border-radius: 50%;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  border: 6px solid var(--pokemon-gray);
+  border-top: 6px solid var(--pokemon-blue);
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+}
+
+/* Container principal */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Grid responsivo */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Mensagens de feedback */
+.message {
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.message.success {
+  background: #4caf50;
+  color: white;
+  border: 3px solid #2e7d32;
+}
+
+.message.error {
+  background: #f44336;
+  color: white;
+  border: 3px solid #c62828;
+}
+
+.message.info {
+  background: var(--pokemon-blue);
+  color: white;
+  border: 3px solid #1e3a8a;
+}
+
+.message.warning {
+  background: var(--pokemon-yellow);
+  color: var(--pokemon-black);
+  border: 3px solid #f59e0b;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .pokemon-header h1 {
+    font-size: 2rem;
+  }
+
+  .pokemon-button {
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+
+  .pokemon-card {
+    margin: 10px;
+    padding: 15px;
+  }
+}
